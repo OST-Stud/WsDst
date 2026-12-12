@@ -1,6 +1,48 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%
-% Dokumentinformationen %
+%% Dokumentinformationen %%
 %%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[10pt,a4paper,fleqn,headsepline,footsepline]{scrartcl}
+\usepackage{amssymb,amsmath,graphicx,xcolor,lastpage,wrapfig,verbatim}
+\usepackage{multicol}
+\usepackage{rotating}
+\usepackage{multirow}
+\usepackage{adjustbox}
+\usepackage[europeanresistors,americaninductors]{circuitikz}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\pgfdeclarelayer{bg}
+\pgfsetlayers{bg,main}
+\newcommand*{\rechterWinkelRadius}{.25cm}
+\newcommand*{\rechterWinkel}[2]{% #1 = point, #2 = start angle
+   \draw[shift={(#2:\rechterWinkelRadius)}] (#1) arc[start angle=#2, delta angle=90, radius = \rechterWinkelRadius];
+   \fill[shift={(#2+45:\rechterWinkelRadius/2)}] (#1) circle[radius=1.25\pgflinewidth];
+}
+
+% Custom macros from the legacy project header (lost in the bump)
+\definecolor{pgrey}{rgb}{0.2,0.2,0.2}
+\definecolor{black}{rgb}{0,0,0}
+\definecolor{red}{rgb}{1,0,0}
+\definecolor{white}{rgb}{1,1,1}
+\definecolor{grey}{rgb}{0.8,0.8,0.8}
+\definecolor{green}{rgb}{0,.8,0.05}
+\definecolor{brown}{rgb}{0.603,0,0}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\DeclareMathOperator{\cov}{cov}
+\DeclareMathOperator{\PolyGrad}{PolyGrad}
+\newcommand{\HRule}{\noindent\rule{\linewidth}{1pt}}
+\newcommand{\matlab}[1]{\footnotesize{(Matlab: \texttt{#1})}\normalsize{}}
+\newcommand{\skript}[1]{${\textcolor{pgrey}{\mbox{\small{Skript S.#1}}}}$}
+\newcommand{\kuchling}[1]{$_{\textcolor{red}{\mbox{\small{Kuchling #1}}}}$}
+\newcommand{\stoecker}[1]{$_{\textcolor{orange}{\mbox{\small{St\"ocker #1}}}}$}
+\newcommand{\sachs}[1]{$_{\textcolor{blue}{\mbox{\small{Sachs S. #1}}}}$}
+\newcommand{\hartl}[1]{$_{\textcolor{green}{\mbox{\small{Hartl S. #1}}}}$}
+\newcommand{\myparagraph}[1]{\paragraph{#1}\mbox{}\\nopagebreak}
+\newcommand{\formelbuch}[1]{$\quad{\textcolor{pgrey}{\mbox{\small{S#1}}}}$}
+\newcommand*{\diff}{\mathop{}\!\mathrm{d}}
+\newcommand{\arraystretchOriginal}{1.5}
 \newcommand{\titleinfo}{Wechsel- \& Drehstromtechnik - HS2019}
 \newcommand{\authorinfo}{Ben-Ji \& Atomjoggeli, Braun \& Co, J.Rast, S.K\"orner, C.Gwerder, M. Giger}
 
